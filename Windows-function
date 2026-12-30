@@ -1,4 +1,5 @@
 # Windows Functions
+
 set global local_Infile = 1;
 create table bat (
 Unnamed    int ,
