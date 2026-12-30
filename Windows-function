@@ -42,3 +42,9 @@ avg(Runs) over(rows between unbounded preceding and current row) as inning_Run
 from bat
 where PLAYER = 'Virat Kohli' 
 ;
+select 
+concat("mth-", cast(row_number() over ( order by Unnamed) as char)) as match_no ,PLAYER,Team,Runs,
+sum(Runs) over(rows between unbounded preceding and current row) as inning_Run
+from bat
+where PLAYER = 'Virat Kohli' 
+;
