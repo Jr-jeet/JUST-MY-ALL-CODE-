@@ -1,0 +1,38 @@
+# Windows Functions
+set global local_Infile = 1;
+create table bat (
+Unnamed    int ,
+POS             int,
+PLAYER            varchar(255),
+Team              varchar(255),
+Runs            int,
+MAT             int,
+INNS              int,
+NO                int,
+HS                 varchar(255),
+AVG                varchar(255),
+BF                int,
+SR            float,
+`100`         varchar(255),
+`50`              int,
+`4S`              int,
+`6S`                int
+ );
+
+USE airline;
+
+LOAD DATA LOCAL INFILE 'C:/KAGGLE(DATSET)/data/Batsman.csv'
+INTO TABLE bat
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 LINES;
+
+select * from bat ;
+select * from 
+(select PLAYER , Team ,Runs,
+dense_rank() over (partition by Team order by Runs Desc) as brank
+from bat ) t
+where t.brank < '2'
+;
+
