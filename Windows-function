@@ -50,7 +50,10 @@ from bat
 where PLAYER = 'Virat Kohli' 
 ;
 
-
+CREATE TABLE youtube_videos (
+    date DATE,
+    view INT
+);
 
 INSERT INTO youtube_videos (date, view) VALUES
 ('2022-01-02', 35995),
