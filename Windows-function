@@ -54,7 +54,11 @@ select  * from student ;
 select  *,
 ntile(3) over(order by marks)
  from student ; 
- 
+ select * from (select  *,
+cume_dist() over(order by marks) per
+from student) t
+where t.per  > 0.90 ;
+
 CREATE TABLE youtube_videos (
     date DATE,
     view INT
