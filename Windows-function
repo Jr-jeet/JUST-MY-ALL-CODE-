@@ -59,6 +59,72 @@ cume_dist() over(order by marks) per
 from student) t
 where t.per  > 0.90 ;
 
+select brand,price,model ,
+case
+    when bucket =1 then 'budget'
+	when bucket =2 then 'mid-range'
+	when bucket =3 then 'primeum'
+end as 'phone_type'
+from (select brand,price,model,
+ntile(3) over( order by price) as bucket
+from phones) t
+
+create table phones(
+brand                       varchar(255),
+model                        varchar(255),
+price                       int,
+rating                 varchar(255),
+is_5g                      varchar(255),
+has_nfc                    varchar(255),
+has_ir_blaster             varchar(255),
+processor_name               varchar(255),
+processor_brand                varchar(255),
+num_cores                     varchar(255),
+processor_speed          varchar(255),
+ram_memory               varchar(255),
+battery_capacity         varchar(255),
+fast_charging                varchar(255),
+fast_charging_capacity         varchar(255),
+internal_memory         varchar(255),
+screen_size               varchar(255),
+resolution_width            int,
+resolution_height           int,
+refresh_rate                int,
+primary_rear_camera    varchar(255),
+primary_front_camera     varchar(255),
+num_camera_rear               varchar(255),
+num_camera_front             varchar(255),
+expandable_memory             varchar(255),
+os_name                    varchar(255)
+);
+
+LOAD DATA LOCAL INFILE 'c:/Users/VIRAJ KUMAR/Downloads/smartphone_final.csv'
+INTO TABLE phones
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 LINES;
+create table student( student_id int , name varchar(455), branch varchar(654), marks int ) ;
+insert into student (student_id,name,branch,marks ) values
+(1, 'Nitish', 'EEE', 82),
+(2, 'Rishabh', 'EEE', 91),
+(3, 'Anukant', 'EEE', 69),
+(4, 'Rupesh', 'EEE', 55),
+(5, 'Shubham', 'CSE', 78),
+(6, 'Ved', 'CSE', 43),
+(7, 'Deepak', 'CSE', 98),
+(8, 'Arpan', 'CSE', 95),
+(9, 'Vinay', 'ECE', 95),
+(10, 'Ankit', 'ECE', 88),
+(11, 'Anand', 'ECE', 81),
+(12, 'Rohit', 'ECE', 95),
+(13, 'Prashant', 'MECH', 75),
+(14, 'Amit', 'MECH', 69),
+(15, 'Sunny', 'MECH', 39),
+(16, 'Gautam', 'MECH', 51),
+(17, 'Abhi', 'EEE', 1);
+
+
 CREATE TABLE youtube_videos (
     date DATE,
     view INT
