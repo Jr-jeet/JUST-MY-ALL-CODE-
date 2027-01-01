@@ -1,0 +1,83 @@
+import pandas as pd
+import numpy as np
+# CL=pd.read_csv(r"c:\Users\VIRAJ KUMAR\Downloads\Customer Loyalty History_clean.csv")
+# print(CL.isnull().sum())
+# CL.loc[CL['Salary']<0,'Salary']=np.nan
+# print(CL['Salary'].describe())
+# print((CL['Salary'] <= 0).sum())
+# print((CL['Salary'] == 0).sum())
+# print(CL.isnull().sum())
+# CL.columns =  CL.columns.str.replace(' ','_')
+# print(CL.dtypes)
+# CL.to_csv(r"c:\Users\VIRAJ KUMAR\Downloads\Customer Loyalty History__clean.csv",index= False,encoding="utf-8-sig")
+# import os
+# print(os.path.exists(r"c:\Users\VIRAJ KUMAR\Downloads\Customer Loyalty History__clean.csv"))
+# print(CL.Salary)
+
+
+# CF=pd.read_csv(r"c:\Users\VIRAJ KUMAR\Downloads\Customer Flight Activity_clean.csv")
+# print(CF.columns)
+# print(CF.describe(include="all"))
+# print(CF.isnull().sum())
+# print(CF.shape)
+# print(CF.duplicated().shape)
+# duf =CF.drop_duplicates(inplace= True)
+# print(CF['Loyalty Number'].value_counts)
+# print(CF[CF['Loyalty Number']== '392934'])
+# duf=CF(CF.drop_duplicated(subset=['Loyalty Number','Year','Month']))
+# print(duf)
+# duf=CF[CF.duplicated(keep=False)]
+# print(duf.sort_values(['Loyalty Number','Year','Month']).head())
+# print(CF.duplicated().sum())
+# print(CF.shape)
+# duf=CF[CF.duplicated(keep=False)]
+# print(CF.duplicated().sum())
+# print(CF.shape) 
+# CF.columns =  CF.columns.str.replace(' ','_')
+# print(CF.columns,CF.shape,CF.dtypes)
+# CF.to_csv(r"c:\Users\VIRAJ KUMAR\Downloads\Customer Flight Activity__clean.csv",index= False,encoding="utf-8-sig")
+# import os
+# print(os.path.exists(r"c:\Users\VIRAJ KUMAR\Downloads\Customer Flight Activity__clean.csv"))
+
+
+
+
+
+
+
+
+
+
+
+
+
+# print(CL.head(1000),CF.head(5),Calander.head(5),AL.head(5))
+# print(CL.shape,CL.columns,CL.dtypes,CL.describe(include="all"))
+# print(CL.head(10))
+# print(CL.columns)
+# print(CL.describe(include="all"))
+# print(CL.isnull().sum())
+# print(CL.isnull().sum()/len(CL)*100).round(2)
+# print(CL.duplicated().sum())
+
+# print(CL['Salary'].describe())
+# print((CL['Salary']< 0).sum())
+
+# neg = CL[CL['Salary']<0]
+# print(neg[['Loyalty Number','Salary','City']])
+# CL.loc[CL['Salary']<0,'Salary']=np.nan
+# print("Negative salaries:",
+#       (CL['Salary'] < 0).sum())
+
+# print("Missing salaries:",
+#       CL['Salary'].isnull().sum())
+
+# print(CL[CL['Salary'].isnull()]['Education'].value_counts())
+# print(CL[CL['Salary'].isnull()]['Loyalty Card'].value_counts())
+
+# print(CL.duplicated().sum())
+
+# print(CL['Gender'].value_counts())
+# print(CL['Education'].value_counts())
+# print(CL['Marital Status'].value_counts())
+# print(CL['Loyalty Card'].value_counts())
